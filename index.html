@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alaa Hussein — Electrical Power Engineering Portfolio</title>
+<meta name="description" content="Alaa Hussein Abdelhamid — Electrical Power Engineering student at Al-Azhar University. Lighting design (DIALux evo), power distribution, panel schedules, AutoCAD drafting and Solar PV simulation (PVsyst).">
+<meta property="og:title" content="Alaa Hussein — Electrical Power Engineering Portfolio">
+<meta property="og:description" content="Lighting design, power distribution, panel schedules, AutoCAD drafting and Solar PV simulation.">
+<meta property="og:image" content="assets/alaa-station.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:hsl(40 30% 97%);
+  --paper-2:hsl(40 24% 93%);
+  --ink:hsl(222 47% 13%);
+  --ink-2:hsl(222 18% 34%);
+  --ink-3:hsl(222 12% 52%);
+  --line:hsl(222 20% 84%);
+  --blue:hsl(214 92% 46%);
+  --blue-soft:hsl(214 90% 95%);
+  --gold:hsl(40 70% 46%);
+  --navy:hsl(222 52% 11%);
+  --radius:14px;
+  --shadow:0 1px 2px hsl(222 40% 10% / .06),0 8px 28px -12px hsl(222 40% 10% / .18);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(hsl(222 30% 50% / .05) 1px,transparent 1px);background-size:4px 4px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.02em;line-height:1.12}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.4rem 0 1rem}
+section{padding:clamp(4rem,9vw,7rem) 0}
+.lead{color:var(--ink-2);max-width:62ch;font-size:1.06rem}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:hsl(40 30% 97% / .82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:var(--serif);font-weight:650;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.brand svg{width:22px;height:22px}
+.nav ul{display:flex;gap:1.8rem;list-style:none}
+.nav ul a{text-decoration:none;font-size:.92rem;color:var(--ink-2);transition:color .2s}
+.nav ul a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .93rem var(--sans);padding:.78rem 1.25rem;border-radius:999px;text-decoration:none;border:1px solid var(--ink);transition:transform .2s,background .2s,color .2s,box-shadow .2s;cursor:pointer}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--blue)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+.nav .btn{padding:.55rem 1rem;font-size:.85rem}
+
+/* hero */
+.hero{padding-top:clamp(2.5rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);margin:1rem 0 1.2rem}
+.hero h1 em{font-style:italic;color:var(--blue);font-weight:500}
+.hero .lead{font-size:1.12rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.facts{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.8rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.fact b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:650}
+.fact span{font-size:.85rem;color:var(--ink-3)}
+.photo{position:relative}
+.photo figure{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;background:var(--paper-2)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.photo:hover img{transform:scale(1.04)}
+.tag{position:absolute;left:-1.4rem;bottom:2rem;background:var(--paper);border-radius:12px;padding:.85rem 1rem;box-shadow:var(--shadow);display:flex;gap:.75rem;align-items:center;max-width:270px}
+.tag .dot{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none}
+.tag .dot svg{width:20px;height:20px;color:var(--gold)}
+.tag p{font-size:.82rem;line-height:1.35;color:var(--ink-2)}
+.tag p b{color:var(--ink);display:block;font-size:.88rem}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc .num{font-family:var(--mono);font-size:.75rem;color:var(--blue)}
+.svc h3{font-size:1.22rem;margin:.7rem 0 .5rem}
+.svc p{font-size:.93rem;color:var(--ink-2)}
+.svc ul{margin-top:.9rem;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.svc li{font-family:var(--mono);font-size:.7rem;padding:.25rem .55rem;border-radius:6px;background:var(--paper-2);color:var(--ink-2)}
+.note{margin-top:1.4rem;font-size:.86rem;color:var(--ink-3);display:flex;gap:.5rem;align-items:flex-start}
+.note svg{width:16px;height:16px;flex:none;margin-top:.2rem}
+
+/* projects */
+.projects{background:var(--navy);color:hsl(40 30% 94%);background-image:radial-gradient(hsl(214 60% 70% / .06) 1px,transparent 1px);background-size:4px 4px}
+.projects .mono{color:hsl(214 30% 70%)}
+.projects .lead{color:hsl(220 20% 76%)}
+.proj{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,3.5rem);padding:2.6rem 0;border-top:1px solid hsl(220 30% 100% / .1);align-items:start}
+.proj:first-of-type{margin-top:2rem}
+.proj h3{font-size:clamp(1.4rem,2.4vw,1.85rem);margin:.5rem 0 .8rem;color:#fff}
+.proj .meta{font-family:var(--mono);font-size:.75rem;color:hsl(40 65% 62%);letter-spacing:.04em}
+.proj p{color:hsl(220 20% 80%);font-size:.97rem}
+.proj ul.pts{list-style:none;margin-top:1rem;display:grid;gap:.55rem}
+.proj ul.pts li{padding-left:1.3rem;position:relative;font-size:.94rem;color:hsl(220 20% 84%)}
+.proj ul.pts li::before{content:"";position:absolute;left:0;top:.62rem;width:7px;height:7px;border:1.5px solid hsl(214 90% 65%);border-radius:2px}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+.tools span{font-family:var(--mono);font-size:.7rem;padding:.28rem .6rem;border-radius:6px;background:hsl(220 30% 100% / .07);color:hsl(214 60% 84%)}
+.panel-card{background:hsl(222 45% 15%);border-radius:var(--radius);padding:1.4rem;box-shadow:inset 0 1px 0 hsl(0 0% 100% / .05),0 20px 40px -24px #000}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.stat{padding:1.1rem;border-radius:10px;background:hsl(222 45% 19%)}
+.stat b{display:block;font-family:var(--serif);font-size:1.75rem;color:#fff;font-weight:650}
+.stat span{font-size:.76rem;color:hsl(220 18% 70%)}
+.panel-card svg.sld{width:100%;height:auto;margin-top:1.1rem}
+table.sched{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.8rem}
+.sched th{font-family:var(--mono);font-weight:500;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:hsl(214 40% 72%);text-align:left;padding:.55rem .5rem;border-bottom:1px solid hsl(0 0% 100% / .12)}
+.sched td{padding:.6rem .5rem;border-bottom:1px solid hsl(0 0% 100% / .06);color:hsl(220 20% 86%)}
+.sched tr{transition:background .2s}
+.sched tbody tr:hover{background:hsl(214 60% 50% / .12)}
+.sched .warn{color:hsl(40 70% 64%)}
+.caption{font-size:.75rem;color:hsl(220 15% 62%);margin-top:.8rem;font-style:italic}
+.bars{display:grid;gap:.7rem;margin-top:1.1rem}
+.bar{display:grid;grid-template-columns:96px 1fr 70px;gap:.8rem;align-items:center;font-size:.8rem;color:hsl(220 20% 80%)}
+.bar i{height:8px;border-radius:99px;background:hsl(222 45% 22%);overflow:hidden;position:relative}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,hsl(214 90% 55%),hsl(40 75% 58%));border-radius:inherit;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.in .bar i::after{transform:scaleX(1)}
+.bar em{font-style:normal;font-family:var(--mono);text-align:right;color:#fff}
+
+/* experience */
+.xp-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem)}
+.helmet{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:2rem;aspect-ratio:1/1}
+.helmet img{width:100%;height:100%;object-fit:cover}
+.tl{list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 2.1rem 2.2rem}
+.tl li::before{content:"";position:absolute;left:0;top:.45rem;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tl li.key::before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px var(--blue-soft)}
+.tl .when{font-family:var(--mono);font-size:.74rem;color:var(--ink-3)}
+.tl h3{font-size:1.15rem;margin:.25rem 0 .1rem}
+.tl .org{font-size:.9rem;color:var(--blue);font-weight:500}
+.tl p{font-size:.93rem;color:var(--ink-2);margin-top:.4rem}
+
+/* skills + training */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem}
+.box h3{font-size:1.15rem;margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font-size:.86rem;padding:.42rem .85rem;border-radius:999px;background:var(--paper);border:1px solid var(--line);transition:background .2s,color .2s}
+.chip:hover{background:var(--ink);color:var(--paper)}
+.chip.learn{border-style:dashed;color:var(--ink-3)}
+.legend{font-size:.78rem;color:var(--ink-3);margin-top:1rem}
+.trn{list-style:none;display:grid;gap:1rem}
+.trn li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+.trn .ic{width:34px;height:34px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.trn .ic svg{width:17px;height:17px}
+.trn b{font-size:.95rem;display:block}
+.trn span{font-size:.86rem;color:var(--ink-2)}
+
+/* contact */
+.contact{padding-bottom:4rem}
+.cbox{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3.6rem);display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;box-shadow:var(--shadow);background-image:radial-gradient(hsl(214 60% 70% / .07) 1px,transparent 1px);background-size:4px 4px}
+.cbox h2{color:#fff}
+.cbox p{color:hsl(220 20% 78%)}
+.links{display:grid;gap:.7rem}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;border-radius:12px;background:hsl(0 0% 100% / .06);text-decoration:none;transition:background .2s,transform .2s}
+.links a:hover{background:hsl(214 90% 50% / .25);transform:translateX(4px)}
+.links small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:hsl(214 40% 72%)}
+.links svg{width:18px;height:18px;flex:none}
+footer{padding:2rem 0 3rem;font-size:.82rem;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{scroll-behavior:auto!important}}
+
+@media (max-width:900px){
+  .hero-grid,.xp-grid,.proj,.cbox{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .nav ul{display:none}
+  .photo{max-width:440px}
+  .tag{left:1rem}
+}
+@media (max-width:600px){
+  .svc-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat b{font-size:1.35rem}
+  .bar{grid-template-columns:78px 1fr 60px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" id="nav-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+      Alaa Hussein
+    </a>
+    <ul>
+      <li><a href="#services" id="nav-services">Services</a></li>
+      <li><a href="#projects" id="nav-projects">Projects</a></li>
+      <li><a href="#experience" id="nav-experience">Experience</a></li>
+      <li><a href="#skills" id="nav-skills">Skills</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-solid" id="nav-contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <p class="mono">Electrical Power Engineering · Al-Azhar University</p>
+      <h1>Lighting, distribution &amp; <em>power</em> — drawn with care.</h1>
+      <p class="lead">I'm Alaa Hussein, a second-year Electrical Power Engineering student. I take on lighting design in DIALux evo, power distribution drawings in AutoCAD, panel schedules, load estimates and Solar PV simulations — with a long-term focus on substations and power system protection.</p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-solid" id="hero-hire">
+          Start a project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#projects" class="btn btn-ghost" id="hero-work">See my work</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>90 h</b><span>Power station training</span></div>
+        <div class="fact"><b>3</b><span>Design projects</span></div>
+        <div class="fact"><b>12 kWp</b><span>PV system simulated</span></div>
+      </div>
+    </div>
+    <div class="photo rv">
+      <figure><img src="assets/alaa-station.jpg" alt="Alaa Hussein at the North Cairo power station during summer training" width="900" height="1088" fetchpriority="high"></figure>
+      <div class="tag">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/></svg></div>
+        <p><b>Summer Trainee</b>Cairo Electricity Production Co. · North Cairo Stations, 2026</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="rv">
+      <p class="mono">01 — What I can help with</p>
+      <h2>Freelance services</h2>
+      <p class="lead">Clear, well-organised deliverables for small and medium projects. I scope every job up front and tell you honestly what is inside my experience.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc rv">
+        <span class="num">S/01</span>
+        <h3>Lighting design</h3>
+        <p>Indoor room modelling, luminaire selection and layout checks against target illuminance levels.</p>
+        <ul><li>DIALux evo</li><li>Lux reports</li><li>Layouts</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="num">S/02</span>
+        <h3>Distribution drawings</h3>
+        <p>Power and lighting distribution layouts and shop drawings for residential buildings.</p>
+        <ul><li>AutoCAD</li><li>Shop drawings</li><li>Layouts</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="num">S/03</span>
+        <h3>Panel schedules</h3>
+        <p>Circuit lists, breaker ratings and spare ways organised into clean, checkable schedules.</p>
+        <ul><li>Excel</li><li>Load estimates</li><li>SLD reading</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="num">S/04</span>
+        <h3>Solar PV simulation</h3>
+        <p>On-grid array and inverter modelling with annual yield estimates, plus small off-grid sizing.</p>
+        <ul><li>PVsyst</li><li>Yield report</li><li>Off-grid sizing</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="num">S/05</span>
+        <h3>Engineering sheets</h3>
+        <p>Excel calculation sheets and tidy data organisation for electrical quantities and lists.</p>
+        <ul><li>Excel</li><li>Data cleanup</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="num">S/06</span>
+        <h3>Technical presentations</h3>
+        <p>Turning engineering content into clear slides and one-page summaries.</p>
+        <ul><li>Slides</li><li>Summaries</li></ul>
+      </article>
+    </div>
+    <p class="note rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>As a student, I prepare drawings and calculations for review. Designs that affect safety or construction should be checked and signed off by a licensed engineer.</p>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="rv">
+      <p class="mono">02 — Selected work</p>
+      <h2>Projects</h2>
+      <p class="lead">Training projects with real deliverables — the numbers below come from my own simulations and schedules.</p>
+    </div>
+
+    <article class="proj rv" id="proj-solar">
+      <div>
+        <span class="meta">MAY 2026 · ETI &amp; JETSOLAR</span>
+        <h3>Solar PV design &amp; simulation</h3>
+        <p>Modelled a grid-connected rooftop array and sized a separate stand-alone system with batteries.</p>
+        <ul class="pts">
+          <li>12 kWp array of 24 × 500 Wp modules feeding a 10 kW inverter</li>
+          <li>Simulated annual generation of 21,988 kWh</li>
+          <li>Sized a separate 1.75 kWp off-grid system with battery storage</li>
+        </ul>
+        <div class="tools"><span>PVsyst</span><span>On-grid</span><span>Off-grid</span></div>
+      </div>
+      <div class="panel-card">
+        <div class="stats">
+          <div class="stat"><b>12</b><span>kWp DC array</span></div>
+          <div class="stat"><b>10</b><span>kW AC inverter</span></div>
+          <div class="stat"><b data-count="21988">21,988</b><span>kWh / year</span></div>
+        </div>
+        <div class="bars" aria-label="Derived ratios">
+          <div class="bar"><span>DC/AC ratio</span><i style="--w:60%"></i><em>1.20</em></div>
+          <div class="bar"><span>Specific yield</span><i style="--w:73%"></i><em>1,832</em></div>
+          <div class="bar"><span>Off-grid</span><i style="--w:15%"></i><em>1.75 kWp</em></div>
+        </div>
+        <p class="caption">Specific yield = 21,988 kWh ÷ 12 kWp ≈ 1,832 kWh/kWp per year.</p>
+      </div>
+    </article>
+
+    <article class="proj rv" id="proj-villa">
+      <div>
+        <span class="meta">FEB – APR 2026 · IEEE AL-AZHAR</span>
+        <h3>Residential villa — lighting &amp; power distribution</h3>
+        <p>Full lighting and distribution package for a residential villa in the IEEE Al-Azhar Power Distribution track.</p>
+        <ul class="pts">
+          <li>Lighting design in DIALux evo</li>
+          <li>Power distribution layouts and shop drawings in AutoCAD</li>
+          <li>Electrical load estimates and compiled panel schedules</li>
+        </ul>
+        <div class="tools"><span>DIALux evo</span><span>AutoCAD</span><span>Excel</span></div>
+      </div>
+      <div class="panel-card">
+        <span class="mono" style="color:hsl(214 40% 72%)">Panel schedule format · DEMO-01</span>
+        <svg class="sld" viewBox="0 0 420 120" fill="none" stroke="hsl(214 80% 70%)" stroke-width="1.6" aria-label="Simplified single line diagram of a distribution board">
+          <path d="M210 6v22"/><rect x="200" y="28" width="20" height="16" rx="2"/><text x="228" y="40" fill="hsl(40 70% 64%)" stroke="none" font-family="JetBrains Mono" font-size="10">MCB 63 A</text>
+          <path d="M210 44v14M50 58h320"/>
+          <g><path d="M80 58v14"/><rect x="72" y="72" width="16" height="12" rx="2"/><path d="M80 84v20"/><text x="62" y="116" fill="hsl(220 20% 80%)" stroke="none" font-family="JetBrains Mono" font-size="9">Q1 10A</text></g>
+          <g><path d="M170 58v14"/><rect x="162" y="72" width="16" height="12" rx="2"/><path d="M170 84v20"/><text x="152" y="116" fill="hsl(220 20% 80%)" stroke="none" font-family="JetBrains Mono" font-size="9">Q2 16A</text></g>
+          <g><path d="M260 58v14"/><rect x="252" y="72" width="16" height="12" rx="2"/><path d="M260 84v20"/><text x="244" y="116" fill="hsl(40 70% 64%)" stroke="none" font-family="JetBrains Mono" font-size="9">Q3 ?</text></g>
+          <g stroke-dasharray="3 3"><path d="M340 58v46"/><text x="320" y="116" fill="hsl(220 15% 60%)" stroke="none" font-family="JetBrains Mono" font-size="9">Spare</text></g>
+        </svg>
+        <table class="sched">
+          <thead><tr><th>Way</th><th>Breaker</th><th>Circuit</th><th>Rating</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>Q1</td><td>Lighting zone A</td><td>10 A</td></tr>
+            <tr><td>02</td><td>Q2</td><td>Service outlets</td><td>16 A</td></tr>
+            <tr><td>03</td><td>Q3</td><td>Equipment feed</td><td class="warn">Confirm</td></tr>
+            <tr><td>04</td><td>—</td><td>Spare way</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">Fictional documentation sample showing how I structure schedules and flag missing data — not for construction.</p>
+      </div>
+    </article>
+
+    <article class="proj rv" id="proj-hospital">
+      <div>
+        <span class="meta">JAN – FEB 2026 · EDUNEERS INTERNSHIP</span>
+        <h3>Four-storey dialysis hospital — lighting design</h3>
+        <p>Team project during the Eduneers mid-year internship, focused on healthcare lighting.</p>
+        <ul class="pts">
+          <li>Modelled hospital rooms across four floors in DIALux evo</li>
+          <li>Selected luminaires and tested layouts against target illuminance levels</li>
+          <li>Contributed lighting plans and simulation results to the team report</li>
+        </ul>
+        <div class="tools"><span>DIALux evo</span><span>Healthcare lighting</span><span>Team report</span></div>
+      </div>
+      <div class="panel-card">
+        <span class="mono" style="color:hsl(214 40% 72%)">Workflow</span>
+        <div class="bars" style="margin-top:1rem">
+          <div class="bar"><span>Model rooms</span><i style="--w:100%"></i><em>Step 1</em></div>
+          <div class="bar"><span>Luminaires</span><i style="--w:100%"></i><em>Step 2</em></div>
+          <div class="bar"><span>Check lux</span><i style="--w:100%"></i><em>Step 3</em></div>
+          <div class="bar"><span>Report</span><i style="--w:100%"></i><em>Step 4</em></div>
+        </div>
+        <p class="caption">Rooms are iterated until calculated illuminance meets the target level for each space type.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap xp-grid">
+    <div class="rv">
+      <p class="mono">03 — Experience</p>
+      <h2>Where I've trained</h2>
+      <p class="lead">Hands-on time in a real power station, plus design-focused programmes.</p>
+      <div class="helmet"><img src="assets/alaa-helmet.jpg" alt="Alaa Hussein wearing a safety helmet on site" width="519" height="600" loading="lazy"></div>
+    </div>
+    <ol class="tl rv">
+      <li class="key">
+        <span class="when">16 AUG – 3 SEP 2026</span>
+        <h3>Summer Trainee</h3>
+        <span class="org">Cairo Electricity Production Company</span>
+        <p>90 hours of practical training in electrical machines, control methods and protective devices at the North Cairo Power Stations Training Center.</p>
+      </li>
+      <li>
+        <span class="when">AUG 2026</span>
+        <h3>Classic Control &amp; PLC</h3>
+        <span class="org">HA Consulting Group</span>
+        <p>Classic control circuits and PLC fundamentals. Site visit to MAM covering LV panels, circuit breakers, contactors and VFDs.</p>
+      </li>
+      <li>
+        <span class="when">MAY 2026</span>
+        <h3>Solar PV Design</h3>
+        <span class="org">ETI &amp; JetSolar</span>
+        <p>On-grid and off-grid PV system design and simulation in PVsyst.</p>
+      </li>
+      <li>
+        <span class="when">FEB – APR 2026</span>
+        <h3>Power Distribution Track</h3>
+        <span class="org">IEEE Al-Azhar</span>
+        <p>Residential villa lighting, distribution layouts, loads and panel schedules.</p>
+      </li>
+      <li>
+        <span class="when">JAN – FEB 2026</span>
+        <h3>Mid-Year Intern</h3>
+        <span class="org">Eduneers</span>
+        <p>Dialysis hospital lighting design in DIALux evo.</p>
+      </li>
+      <li>
+        <span class="when">FEB – SEP 2024</span>
+        <h3>HR Committee Member</h3>
+        <span class="org">URI Helwan</span>
+        <p>Received the Best Leader award.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv">
+      <p class="mono">04 — Toolkit</p>
+      <h2>Skills &amp; training</h2>
+    </div>
+    <div class="two">
+      <div class="box rv">
+        <h3>Software &amp; methods</h3>
+        <div class="chips">
+          <span class="chip">AutoCAD</span><span class="chip">DIALux evo</span><span class="chip">PVsyst</span><span class="chip">MATLAB</span><span class="chip">Microsoft Excel</span>
+          <span class="chip">Lighting calculations</span><span class="chip">Load estimation</span><span class="chip">Panel schedules</span><span class="chip">Shop drawings</span>
+          <span class="chip learn">ETAP</span><span class="chip learn">EPLAN</span><span class="chip learn">Substation SLDs</span><span class="chip learn">Protection relays</span>
+        </div>
+        <p class="legend">Solid = used in projects · Dashed = currently studying</p>
+      </div>
+      <div class="box rv">
+        <h3>Additional training</h3>
+        <ul class="trn">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5zM20 17v4H6"/></svg></span><div><b>Dar Al-Kahrabaa</b><span>Egyptian Universities Workshops, Season 4 — design, shop drawings and tenders</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h10"/></svg></span><div><b>Lucid Consultancy</b><span>PLC Systems &amp; Industrial Applications, Feb 2026</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/><circle cx="12" cy="12" r="10"/></svg></span><div><b>Languages</b><span>Arabic (native) · English (conversation and technical reading)</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cbox rv">
+      <div>
+        <p class="mono" style="color:hsl(214 40% 72%)">05 — Let's work</p>
+        <h2>Have a drawing, schedule or lighting job?</h2>
+        <p>Send me the drawings and requirements. I'll reply with a clear scope, deliverables and timeline before any work starts.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:alaahessenaboghazy@gmail.com" id="contact-email"><span><small>Email</small>alaahessenaboghazy@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></a>
+        <a href="https://wa.me/201147591723" target="_blank" rel="noopener" id="contact-whatsapp"><span><small>WhatsApp</small>+20 114 759 1723</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        <a href="https://www.linkedin.com/in/alaa-hussein-657b172aa" target="_blank" rel="noopener" id="contact-linkedin"><span><small>LinkedIn</small>Alaa Hussein</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Alaa Hussein Abdelhamid · Cairo, Egypt</span>
+    <span>B.Sc. Electrical Power Engineering — expected 2029</span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,s=performance.now();
+    const f=n=>{const p=Math.min((n-s)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
